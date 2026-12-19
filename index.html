@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Just Mathophilic — a collection of olympiad mathematics, real analysis and mathematical ideas." />
+  <title>Just Mathophilic — Think. Explore. Prove.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement"><span class="spark">✳</span> A playground for curious minds <span class="announcement-right">Mathematics · Proofs · Ideas</span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Just Mathophilic home"><span class="brand-mark">J<span>m</span></span><span class="brand-name">just <b>mathophilic</b><small>THINK. EXPLORE. PROVE.</small></span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav"><a href="#problems">Problems</a><a href="#collections">Collections</a><a href="#about">About</a><a class="nav-cta" href="#problems">Explore problems <span>↗</span></a></nav>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> AN OPEN NOTEBOOK OF MATHEMATICS</div>
+        <h1>Good questions.<br><span>Beautiful</span> mathematics.</h1>
+        <p class="hero-lede">A growing collection of problems, proofs and mathematical ideas — from olympiad corners to the quiet depths of real analysis.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#problems">Explore the problems <span>↗</span></a><a class="text-link" href="#about">A little about this place <span>→</span></a></div>
+        <div class="hero-note"><span class="note-star">✳</span><span>Made for people who enjoy the <i>why</i>, not just the answer.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Decorative mathematical illustration">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-circle"><span class="art-integral">∫</span><span class="art-pi">π</span><span class="art-sigma">Σ</span><span class="art-root">√</span><span class="art-equals">≠</span></div>
+        <div class="art-card card-top"><small>AN IDEA</small><b>∞ + 1 = ∞</b></div>
+        <div class="art-card card-bottom"><small>THE JOY OF</small><b>proving it.</b></div>
+        <span class="art-spark spark-a">✳</span><span class="art-spark spark-b">✳</span>
+      </div>
+      <div class="hero-bottom"><span>01 / A MATHEMATICAL PLAYGROUND</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="intro-strip" id="collections">
+      <div><span class="section-kicker">THE COLLECTIONS</span><h2>Follow your<br>curiosity.</h2></div>
+      <div class="collection-grid">
+        <a class="collection-card lavender" href="#problems" data-quick-filter="Olympiad"><span class="collection-number">01</span><span class="collection-icon">◇</span><h3>Olympiad<br>Mathematics</h3><p>Algebra, number theory, geometry & combinatorics.</p><span class="collection-arrow">↗</span></a>
+        <a class="collection-card mint" href="#problems" data-quick-filter="Real Analysis"><span class="collection-number">02</span><span class="collection-icon">∫</span><h3>Real<br>Analysis</h3><p>Limits, continuity, sequences and rigorous proofs.</p><span class="collection-arrow">↗</span></a>
+        <a class="collection-card peach" href="#problems" data-quick-filter="All"><span class="collection-number">03</span><span class="collection-icon">✳</span><h3>Ideas &<br>Explorations</h3><p>Interesting mathematical detours and things worth thinking about.</p><span class="collection-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="problems-section" id="problems">
+      <div class="section-heading"><div><span class="section-kicker">THE PROBLEM ARCHIVE</span><h2>A question to<br><em>get lost in.</em></h2></div><p>Take your time. Try an approach. Get stuck. That's often where the mathematics begins.</p></div>
+      <div class="archive-toolbar"><div class="filters" role="group" aria-label="Filter problems"><button class="filter active" data-filter="All">All problems <span id="count-all">03</span></button><button class="filter" data-filter="Olympiad">Olympiad</button><button class="filter" data-filter="Real Analysis">Real analysis</button></div><label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search a topic or keyword…" aria-label="Search problems"></label></div>
+      <div class="problem-list" id="problem-list"></div>
+      <div class="archive-footer"><span id="result-count">Showing 3 problems</span><span>MORE QUESTIONS COMING SOON <b>✳</b></span></div>
+    </section>
+
+    <section class="quote-section"><div class="quote-mark">“</div><blockquote>Mathematics, rightly viewed, possesses not only truth, but supreme beauty.</blockquote><div class="quote-credit">— BERTRAND RUSSELL</div><div class="quote-doodle">f(x) → ?</div></section>
+
+    <section class="about-section" id="about"><div class="about-stamp">EST.<br>2025</div><div><span class="section-kicker">A NOTE FROM THE AUTHOR</span><h2>Hello, I'm<br><em>Shounak.</em></h2></div><div class="about-copy"><p>I'm a mathematics student at the Indian Statistical Institute, Kolkata. This is my little corner of the internet to share problems and ideas I've found meaningful or fun — spanning olympiad mathematics, real analysis, probability and beyond.</p><p>Whether you're here to wrestle with a problem or simply wander through an idea, I hope you find something worth staying for.</p><a class="text-link" href="mailto:">Say hello <span>→</span></a></div></section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">J<span>m</span></span><span class="brand-name">just <b>mathophilic</b><small>THINK. EXPLORE. PROVE.</small></span></a><span>© 2025–2026 JUST MATHOPHILIC</span><a href="#home">BACK TO TOP ↑</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
