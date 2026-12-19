@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathophilic — Problems in Analysis</title>
+<meta name="description" content="A collection of problems in real analysis by Shounak Kar, starting with limits and continuity.">
+<meta name="theme-color" content="#11141d">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Literata:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{--bg:#11141d;--panel:#1a1f2c;--line:#2d3548;--ink:#e8ebf3;--muted:#98a2bb;--accent:#8ab4ff;--ok:#6fcf97;--onaccent:#11141d;
+ --head:"Familjen Grotesk",system-ui,sans-serif;--body:"Literata",Georgia,serif;color-scheme:dark}
+:root[data-theme=light]{--bg:#f6f7fb;--panel:#ffffff;--line:#d5d9e6;--ink:#151a2b;--muted:#566079;--accent:#2f5bd6;--ok:#1f8f55;--onaccent:#ffffff;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:22px 0}
+.brand{font:700 22px var(--head);color:var(--ink);text-decoration:none}
+header nav a{font:500 16px var(--head);margin-left:20px;color:var(--muted);text-decoration:none}
+header nav a:hover{color:var(--ink)}
+h1,h2{font-family:var(--head);line-height:1.08;margin:0}
+h1{font-size:clamp(38px,6.4vw,68px);letter-spacing:-.02em}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding:36px 0 56px}
+.hero p{color:var(--muted);max-width:44ch;margin:18px 0 0}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.demo canvas{display:block;width:100%;height:280px}
+.demo .ctl{padding:14px 18px;border-top:1px solid var(--line);font:500 15px var(--head)}
+.demo input{width:100%;accent-color:var(--accent)}
+.demo output{display:block;margin-top:6px;color:var(--muted)}
+.demo output b{color:var(--ink);font-variant-numeric:tabular-nums}
+h2{font-size:clamp(28px,4vw,38px)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 28px}
+.bar button,.bar input{font:500 15px var(--head);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.bar button{cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.bar input{flex:1;min-width:160px;border-radius:8px}
+.count{font:500 15px var(--head);color:var(--muted);margin-left:auto}
+.p{display:grid;grid-template-columns:56px 1fr;gap:6px 18px;padding:24px 0;border-top:1px solid var(--line)}
+.p[hidden]{display:none}
+.n{font:700 30px var(--head);color:var(--accent);line-height:1.2}
+.p.done .n{color:var(--ok)}
+.txt{font-size:19px;overflow-x:auto}
+.txt ul{margin:8px 0 0;padding-left:20px}
+.row{grid-column:2;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font:500 14px var(--head);color:var(--muted)}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.row label{cursor:pointer;display:flex;gap:8px;align-items:center}
+.row input{accent-color:var(--ok);width:18px;height:18px}
+.empty{padding:32px 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0 56px;color:var(--muted);font-size:15px;margin-top:24px}
+.katex{font-size:1.06em}
+.tbtn,.hintbtn{font:500 14px var(--head);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.tbtn{margin-left:20px;font-size:15px;padding:6px 14px}
+.hintbtn[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+.hint{grid-column:2;margin-top:8px;padding:14px 18px;background:var(--panel);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:17px;color:var(--muted)}
+.hint[hidden]{display:none}
+.hint strong{color:var(--ink);font-family:var(--head)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.p{grid-template-columns:40px 1fr}.n{font-size:24px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#top">Mathophilic</a>
+  <nav aria-label="Main"><a href="#problems">Problems</a><a href="https://karshounak.wordpress.com">Blog</a><button class="tbtn" id="theme" type="button" aria-label="Switch to light theme">Light mode</button></nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div>
+      <h1>Problems in analysis.</h1>
+      <p>A growing set of problems on limits and continuity, written to be worked by hand. Mark each one as you solve it. Your progress stays in this browser.</p>
+    </div>
+    <div class="demo">
+      <canvas id="cv" role="img" aria-label="Graph of f(x) = x squared near x = 1 with a horizontal band of width epsilon and a vertical band of width delta."></canvas>
+      <div class="ctl">
+        <label for="eps">Choose ε for f(x) = x² at x = 1</label>
+        <input id="eps" type="range" min="0.05" max="1.5" step="0.01" value="0.5">
+        <output>Largest δ that works: <b id="dl"></b></output>
+      </div>
+    </div>
+  </div>
+
+  <section id="problems" aria-labelledby="ph">
+    <h2 id="ph">Limits and continuity</h2>
+    <div class="bar">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="Limits" aria-pressed="false">Limits</button>
+      <button data-f="Continuity" aria-pressed="false">Continuity</button>
+      <button data-f="todo" aria-pressed="false">Unsolved</button>
+      <input id="q" type="search" placeholder="Search problems" aria-label="Search problems">
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div id="list"></div>
+    <p class="empty" id="empty" hidden>No problems match. Clear the search or pick another filter.</p>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Shounak Kar, Indian Statistical Institute, Kolkata. More writing at <a href="https://karshounak.wordpress.com">karshounak.wordpress.com</a>.</footer>
+</div>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+const P=[
+["Limits",String.raw`Let $f:\mathbb{R}\to\mathbb{R}$ be a function such that there exists $M\gt 0$ satisfying
+\[|f(x_1+x_2+\cdots+x_n)-f(x_1)-f(x_2)-\cdots-f(x_n)|\le M\]
+for any $n$ reals $x_1,x_2,\dots,x_n$. Show that $f(x+y)=f(x)+f(y)$ for all $x,y\in\mathbb{R}$.`],
+["Limits",String.raw`Does there exist a non-constant function $f:(1,\infty)\to\mathbb{R}$ satisfying
+\[f(x)=f\left(\frac{x^2+1}{2}\right)\quad\forall\,x\gt 1\]
+and such that $\displaystyle\lim_{x\to\infty}f(x)$ exists?`],
+["Limits",String.raw`Let $a\in(0,1)$ be a real and $f:\mathbb{R}\to\mathbb{R}$ a function satisfying
+<ul><li>$\displaystyle\lim_{x\to 0}f(x)=0$</li><li>$\displaystyle\lim_{x\to\infty}\frac{f(x)-f(ax)}{x}=0$</li></ul>
+Prove that $\displaystyle\lim_{x\to\infty}\frac{f(x)}{x}=0$.`],
+["Limits",String.raw`Suppose $f:\mathbb{R}\to\mathbb{R}$ is a function such that
+\[\lim_{x\to 0}\,(f(x)+f(2x))=0.\]
+Does $\displaystyle\lim_{x\to 0}f(x)=0$ necessarily hold? If not, give an example.`],
+["Limits",String.raw`Let $f,g:\mathbb{R}\to\mathbb{R}$ be periodic functions such that
+\[\lim_{x\to\infty}(f(x)-g(x))=0.\]
+Show that $f\equiv g$, i.e. $f(x)=g(x)$ for all real $x$.`],
+["Continuity",String.raw`Let $f:[0,1]\to[0,1]$ be a continuous function. Prove that $f$ has a fixed point, i.e. there exists $x\in[0,1]$ such that $f(x)=x$.`],
+["Continuity",String.raw`Find all continuous functions $f:\mathbb{R}\to\mathbb{R}$ satisfying $f(0)=1$ and
+\[f(2x)-f(x)=x\quad\forall\,x\in\mathbb{R}.\]`],
+["Continuity",String.raw`Let $f:\mathbb{R}\to\mathbb{R}$ be a continuous function satisfying $f(x)^2=1$ for all $x\in(0,1)$. Prove that either $f\equiv 1$ or $f\equiv -1$.`],
+["Continuity",String.raw`Suppose $f:\mathbb{R}\to\mathbb{R}$ is a continuous function satisfying $f(x)=f(x^2)$ for all $x\in\mathbb{R}$. Prove that $f$ is constant.`],
+["Continuity",String.raw`Let $f:\mathbb{R}\to\mathbb{R}$ be a continuous decreasing function. Prove that the system
+\[x=f(y),\quad y=f(z),\quad z=f(x)\]
+has a unique solution.`],
+["Continuity",String.raw`Let $f:\mathbb{R}\to\mathbb{R}$ be a continuous function such that $|f(x)-f(y)|\ge|x-y|$ for all reals $x,y$. Prove that $f$ is surjective.`],
+["Continuity",String.raw`Prove that if $f:[a,b]\to\mathbb{R}$ is one-to-one and has the intermediate value property, then $f$ is strictly monotone.`],
+["Continuity",String.raw`Prove that there is no continuous function $f:\mathbb{R}\to\mathbb{R}$ that takes every value exactly twice.`],
+["Continuity",String.raw`Let $f:\mathbb{R}\to\mathbb{R}$ be a continuous function satisfying
+\[f(x+y)=f(x)+f(y)\quad\forall\,x,y\in\mathbb{R}.\]
+Prove that there exists a real number $a$ such that $f(x)=ax$ for all real $x$.`],
+["Continuity",String.raw`Find all continuous functions $f:\mathbb{R}\to\mathbb{R}$ such that
+\[x-y\in\mathbb{Q}\iff f(x)-f(y)\in\mathbb{Q}.\]`],
+["Continuity",String.raw`Let $f:\mathbb{R}\to\mathbb{R}$ be a continuous function. A point $x$ is called a <em>shadow point</em> if there exists a point $y\gt x$ such that $f(y)\gt f(x)$. Let $a\lt b$ be real numbers and suppose that
+<ul><li>all the points of the open interval $I=(a,b)$ are shadow points;</li><li>$a$ and $b$ are not shadow points.</li></ul>
+Prove that<br>(a) $f(x)\le f(b)$ for all $a\lt x\lt b$;<br>(b) $f(a)=f(b)$.`]
+];
+
+
+const HINTS=[
+String.raw`Apply the condition to $2n$ numbers ($n$ copies of $x$ and $n$ copies of $y$), and again to $n$ copies of $x+y$. Both sums equal $n(x+y)$. Subtract the two inequalities, divide by $n$, and let $n\to\infty$.`,
+String.raw`Set $x_0=x$ and $x_{k+1}=\frac{x_k^2+1}{2}$. Show $x_{k+1}-x_k=\frac{(x_k-1)^2}{2}$, so the sequence increases. Can it converge to a finite limit? Then compare $f(x)$ with $f(x_k)$.`,
+String.raw`Fix $\varepsilon\gt 0$ and pick $X$ with $|f(y)-f(ay)|\le\varepsilon y$ for all $y\ge X$. For large $x$, telescope $f(x)-f(a^kx)$ until $a^kx$ first drops below $X$, and bound the sum by a geometric series. You also need $f$ bounded on $[aX,X]$, which holds for continuous $f$.`,
+String.raw`Look for $f$ with $f(2x)=-f(x)$. A function of $\log_2|x|$ that changes sign when $\log_2|x|$ increases by $1$ will work. Check that its limit at $0$ does not exist.`,
+String.raw`Let $T$ and $S$ be periods of $f$ and $g$. Show $f(x+mS)\to g(x)$ and $g(x+nT)\to f(x)$. Then evaluate $f-g$ at $x+mS+nT$ and let $m,n\to\infty$.`,
+String.raw`Apply the intermediate value theorem to $g(x)=f(x)-x$. What are the signs of $g(0)$ and $g(1)$?`,
+String.raw`Rewrite the equation as $f(x)-f(x/2)=x/2$ and telescope: $f(x)=f(x/2^n)+x\left(\tfrac12+\tfrac14+\cdots+\tfrac1{2^n}\right)$. Let $n\to\infty$ and use continuity at $0$.`,
+String.raw`Since $f(x)^2=1$, $f$ only takes the values $\pm1$. If it took both values, what would the intermediate value theorem give you between them?`,
+String.raw`For $|x|\lt1$, iterate: $f(x)=f(x^{2^n})\to f(0)$. For $x\gt1$, use $f(x)=f(x^{1/2^n})$ and continuity at $1$. Also note $f(-x)=f(x^2)=f(x)$.`,
+String.raw`Suppose $(x,y,z)$ is a solution and $x\ge y$. Apply $f$ (which reverses order) around the cycle to get $x=y=z$. Then $x=f(x)$ has exactly one solution because $f(x)-x$ is strictly decreasing and continuous.`,
+String.raw`First show $f$ is injective, hence strictly monotone. Then $|f(x)-f(0)|\ge|x|$ shows $f(x)\to\pm\infty$ as $x\to\pm\infty$ (in some order). Finish with the intermediate value theorem.`,
+String.raw`Suppose $f$ is not monotone. Then there are $p\lt q\lt r$ with $f(q)$ larger than both $f(p)$ and $f(r)$, or smaller than both. Use the intermediate value property on $[p,q]$ and $[q,r]$ to find two different points with the same value.`,
+String.raw`Pick a value $y$ taken at two points $p\lt q$ and look at the maximum or minimum of $f$ on $[p,q]$. Count how many times values slightly beyond that extreme are taken, using the intermediate value theorem on each side of the extreme point.`,
+String.raw`Show $f(n)=nf(1)$ for integers, then $f(p/q)=\tfrac pq f(1)$ for rationals. Both $f(x)$ and $f(1)x$ are continuous and agree on the dense set $\mathbb{Q}$.`,
+String.raw`For rational $r$, the map $x\mapsto f(x+r)-f(x)$ is continuous and takes only rational values, so it is constant. Conclude $f(x)=ax+b$ with $a$ rational, then decide which $a$ really work.`,
+String.raw`(a) Suppose $f(x)\gt f(b)$ for some $x\in(a,b)$. Take the maximum of $f$ on $[x,b]$ and use that it is attained at a shadow point while $b$ is not. (b) One inequality comes from $a$ not being a shadow point. For the other, use (a) and continuity at $a$.`
+];
+
+// ---- state ----
+let solved={};
+try{solved=JSON.parse(localStorage.getItem('mathophilic-solved')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('mathophilic-solved',JSON.stringify(solved))}catch(e){}}
+
+// ---- build list ----
+const list=document.getElementById('list');
+P.forEach(([tag,html],i)=>{
+  const d=document.createElement('article');
+  d.className='p';d.dataset.i=i;d.dataset.tag=tag;
+  d.innerHTML='<div class="n">'+(i+1)+'</div><div class="txt">'+html+'</div>'+
+    '<div class="row"><span class="tag">'+tag+'</span><label><input type="checkbox"> Solved</label><button class="hintbtn" type="button" aria-expanded="false">Show hint</button></div><div class="hint" hidden><strong>Hint.</strong> '+HINTS[i]+'</div>';
+  const hb=d.querySelector('.hintbtn'),hd=d.querySelector('.hint');
+  hb.onclick=()=>{const o=hd.hidden;hd.hidden=!o;hb.setAttribute('aria-expanded',o);hb.textContent=o?'Hide hint':'Show hint'};
+  const cb=d.querySelector('input[type=checkbox]');
+  cb.checked=!!solved[i];d.classList.toggle('done',cb.checked);
+  cb.onchange=()=>{solved[i]=cb.checked;d.classList.toggle('done',cb.checked);save();apply()};
+  list.appendChild(d);
+});
+
+// ---- filters ----
+let flt='all';
+const q=document.getElementById('q');
+function apply(){
+  const s=q.value.trim().toLowerCase();let shown=0,done=0;
+  list.querySelectorAll('.p').forEach(d=>{
+    const i=+d.dataset.i,isDone=!!solved[i];if(isDone)done++;
+    const ok=(flt==='all'||(flt==='todo'?!isDone:d.dataset.tag===flt))&&(!s||P[i][1].toLowerCase().includes(s));
+    d.hidden=!ok;if(ok)shown++;
+  });
+  document.getElementById('empty').hidden=shown>0;
+  document.getElementById('count').textContent=done+' of '+P.length+' solved';
+}
+document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>{
+  flt=b.dataset.f;document.querySelectorAll('.bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply();
+});
+q.addEventListener('input',apply);apply();
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// ---- math rendering ----
+function render(){
+  if(window.renderMathInElement)renderMathInElement(document.getElementById('list'),{
+    delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],
+    throwOnError:false});
+}
+window.addEventListener('load',render);
+
+// ---- epsilon-delta demo ----
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),eps=document.getElementById('eps');
+const f=x=>x*x,XM=2.2,YM=3;let W,H;
+const px=x=>30+x/XM*(W-44),py=y=>H-24-y/YM*(H-40);
+function size(){const d=window.devicePixelRatio||1,r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);draw()}
+function draw(){
+  const e=+eps.value,dl=Math.sqrt(1+e)-1,cs=getComputedStyle(document.documentElement),C=n=>cs.getPropertyValue(n).trim();
+  ctx.clearRect(0,0,W,H);
+  // epsilon band
+  ctx.fillStyle='rgba(138,180,255,.16)';
+  const lo=Math.max(0,1-e),hi=1+e;ctx.fillRect(px(0),py(hi),W-px(0)-14,py(lo)-py(hi));
+  // delta band
+  ctx.fillStyle='rgba(111,207,151,.22)';
+  ctx.fillRect(px(1-dl),py(YM),px(1+dl)-px(1-dl),py(0)-py(YM));
+  // axes
+  ctx.strokeStyle=C('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(30,10);ctx.lineTo(30,H-24);ctx.lineTo(W-14,H-24);ctx.stroke();
+  // curve
+  ctx.strokeStyle=C('--ink');ctx.lineWidth=2.5;ctx.beginPath();
+  for(let x=0;x<=XM;x+=.01){const X=px(x),Y=py(f(x));x?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke();
+  // point
+  ctx.fillStyle=C('--accent');ctx.beginPath();ctx.arc(px(1),py(1),6,0,7);ctx.fill();
+  ctx.fillStyle=C('--muted');ctx.font='13px "Familjen Grotesk",sans-serif';
+  ctx.fillText('1',px(1)-3,H-8);ctx.fillText('L = 1',34,py(1)-6);
+  document.getElementById('dl').textContent=dl.toFixed(4);
+}
+const tb=document.getElementById('theme'),root=document.documentElement;
+function setTheme(t,store){
+  root.dataset.theme=t;
+  tb.textContent=t==='dark'?'Light mode':'Dark mode';
+  tb.setAttribute('aria-label','Switch to '+(t==='dark'?'light':'dark')+' theme');
+  document.querySelector('meta[name=theme-color]').content=t==='dark'?'#11141d':'#f6f7fb';
+  document.querySelector('meta[name=color-scheme]').content=t;
+  if(store){try{localStorage.setItem('mathophilic-theme',t)}catch(e){}}
+  if(typeof W!=='undefined'&&W)draw();
+}
+let saved=null;try{saved=localStorage.getItem('mathophilic-theme')}catch(e){}
+tb.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true);
+eps.addEventListener('input',draw);window.addEventListener('resize',size);size();setTheme(saved==='light'?'light':'dark',false);
+</script>
+</body>
+</html>
