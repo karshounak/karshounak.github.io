@@ -20,9 +20,9 @@ function line(t){
 function draw(T,drawn){
   const d=window.devicePixelRatio||1,W=cv.clientWidth,h=cv.clientHeight;
   if(!W)return;
-  if(cv.width!==Math.round(W*d)){cv.width=W*d;cv.height=h*d}
+  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(h*d)){cv.width=W*d;cv.height=h*d}
   ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,h);
-  const S=Math.min((W-20)/(x1-x0),(h-20)/(y1-y0));
+  const S=Math.max(Math.min(W,h),Math.max(W,h)*.7)/(x1-x0); // size of the figure
   const X=p=>[W/2+(p[0]-(x0+x1)/2)*S,h/2+(p[1]-(y0+y1)/2)*S];
   const light=document.documentElement.dataset.theme==='light';
   const css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n).trim();

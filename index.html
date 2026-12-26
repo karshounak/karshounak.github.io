@@ -12,11 +12,12 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="style.css">
 <style>
-.art{margin:0}.art canvas{display:block;width:100%;aspect-ratio:1}
-.art figcaption{text-align:center;color:var(--muted);font:500 14px var(--head)}
+#cv{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;opacity:.4;pointer-events:none}
+.hero{grid-template-columns:1fr;min-height:55vh}
 </style>
 </head>
 <body>
+<canvas id="cv" aria-hidden="true"></canvas>
 <div class="wrap">
 <header>
   <a class="brand" href="./">Just Mathophilic</a>
@@ -28,16 +29,12 @@
         <h1>Just Mathophilic.</h1>
         <p>Problems in mathematics, written to be worked by hand. Choose a subject below. Your progress stays in this browser.</p>
       </div>
-      <figure class="art">
-        <canvas id="cv" role="img" aria-label="A point moves round the circumcircle of a triangle while its Simson line sweeps out a three-pointed curve, the deltoid."></canvas>
-        <figcaption>As P goes round the circle, its Simson line traces Steiner’s deltoid.</figcaption>
-      </figure>
     </div>
 <ul class="index"><li><a href="real-analysis">Real analysis <span>16 problems</span></a></li><li><a href="combinatorics">Combinatorics <span>Coming soon</span></a></li></ul>
 </main>
 <footer>© 2026 Shounak Kar, Indian Statistical Institute, Kolkata. More writing at <a href="https://karshounak.wordpress.com">karshounak.wordpress.com</a>.</footer>
 </div>
-<script src="demo.js?v=3"></script>
+<script src="demo.js?v=4"></script>
 <script src="theme.js"></script>
 </body>
 </html>
