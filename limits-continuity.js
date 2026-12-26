@@ -1,6 +1,9 @@
 // Add a problem: copy one [question, hint] pair and edit it.
 // Add it at the end of its own list, so saved ticks stay with the right problem.
-const LIMITS=[
+const LIMITS=[[String.raw`Let $f:[0,1]\to[0,1]$ be a continuous function. Prove that $f$ has a fixed point, i.e. there exists $x\in[0,1]$ such that $f(x)=x$.`,
+String.raw`Apply the intermediate value theorem to $g(x)=f(x)-x$. What are the signs of $g(0)$ and $g(1)$?`],
+[String.raw`Let $f:\mathbb{R}\to\mathbb{R}$ be a continuous function satisfying $f(x)^2=1$ for all $x\in(0,1)$. Prove that either $f\equiv 1$ or $f\equiv -1$.`,
+String.raw`Since $f(x)^2=1$, $f$ only takes the values $\pm1$. If it took both values, what would the intermediate value theorem give you between them?`],
 [String.raw`Let $f:\mathbb{R}\to\mathbb{R}$ be a function such that there exists $M\gt 0$ satisfying
 \[|f(x_1+x_2+\cdots+x_n)-f(x_1)-f(x_2)-\cdots-f(x_n)|\le M\]
 for any $n$ reals $x_1,x_2,\dots,x_n$. Show that $f(x+y)=f(x)+f(y)$ for all $x,y\in\mathbb{R}$.`,
@@ -24,13 +27,11 @@ String.raw`Let $T$ and $S$ be periods of $f$ and $g$. Show $f(x+mS)\to g(x)$ and
 ];
 
 const CONTINUITY=[
-[String.raw`Let $f:[0,1]\to[0,1]$ be a continuous function. Prove that $f$ has a fixed point, i.e. there exists $x\in[0,1]$ such that $f(x)=x$.`,
-String.raw`Apply the intermediate value theorem to $g(x)=f(x)-x$. What are the signs of $g(0)$ and $g(1)$?`],
+
 [String.raw`Find all continuous functions $f:\mathbb{R}\to\mathbb{R}$ satisfying $f(0)=1$ and
 \[f(2x)-f(x)=x\quad\forall\,x\in\mathbb{R}.\]`,
 String.raw`Rewrite the equation as $f(x)-f(x/2)=x/2$ and telescope: $f(x)=f(x/2^n)+x\left(\tfrac12+\tfrac14+\cdots+\tfrac1{2^n}\right)$. Let $n\to\infty$ and use continuity at $0$.`],
-[String.raw`Let $f:\mathbb{R}\to\mathbb{R}$ be a continuous function satisfying $f(x)^2=1$ for all $x\in(0,1)$. Prove that either $f\equiv 1$ or $f\equiv -1$.`,
-String.raw`Since $f(x)^2=1$, $f$ only takes the values $\pm1$. If it took both values, what would the intermediate value theorem give you between them?`],
+
 [String.raw`Suppose $f:\mathbb{R}\to\mathbb{R}$ is a continuous function satisfying $f(x)=f(x^2)$ for all $x\in\mathbb{R}$. Prove that $f$ is constant.`,
 String.raw`For $|x|\lt1$, iterate: $f(x)=f(x^{2^n})\to f(0)$. For $x\gt1$, use $f(x)=f(x^{1/2^n})$ and continuity at $1$. Also note $f(-x)=f(x^2)=f(x)$.`],
 [String.raw`Let $f:\mathbb{R}\to\mathbb{R}$ be a continuous decreasing function. Prove that the system
