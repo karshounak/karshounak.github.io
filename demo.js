@@ -1,26 +1,35 @@
+// times tables on a circle: chord from point n to point k*n
 const $=id=>document.getElementById(id);
-// epsilon-delta demo
-const cv=$('cv'),ctx=cv.getContext('2d'),eps=$('eps'),root=document.documentElement;
+const cv=$('cv'),ctx=cv.getContext('2d'),slider=$('k'),btn=$('play'),N=220;
+let k=2,last=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!playing)k=34; // a still, detailed pattern
+
 function draw(){
   const d=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
   if(!W)return;
-  cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-  const px=x=>30+x/2.2*(W-44),py=y=>H-24-y/3*(H-40);
-  const e=+eps.value,dl=Math.sqrt(1+e)-1,cs=getComputedStyle(root),C=n=>cs.getPropertyValue(n).trim();
-  ctx.fillStyle='rgba(138,180,255,.16)';
-  ctx.fillRect(px(0),py(1+e),W-px(0)-14,py(Math.max(0,1-e))-py(1+e));
-  ctx.fillStyle='rgba(111,207,151,.22)';
-  ctx.fillRect(px(1-dl),py(3),px(1+dl)-px(1-dl),py(0)-py(3));
-  ctx.strokeStyle=C('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(30,10);ctx.lineTo(30,H-24);ctx.lineTo(W-14,H-24);ctx.stroke();
-  ctx.strokeStyle=C('--ink');ctx.lineWidth=2.5;ctx.beginPath();
-  for(let x=0;x<=Math.sqrt(3);x+=.01)x?ctx.lineTo(px(x),py(x*x)):ctx.moveTo(px(x),py(x*x));
-  ctx.stroke();
-  ctx.fillStyle=C('--accent');ctx.beginPath();ctx.arc(px(1),py(1),6,0,7);ctx.fill();
-  ctx.fillStyle=C('--muted');ctx.font='13px "Familjen Grotesk",sans-serif';
-  ctx.fillText('1',px(1)-3,H-8);ctx.fillText('L = 1',34,py(1)-6);
-  $('dl').textContent=dl.toFixed(4);
+  if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=W*d;cv.height=H*d}
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,W,H);
+  const light=document.documentElement.dataset.theme==='light';
+  const R=Math.min(W,H)/2-14;
+  const pt=t=>{const a=Math.PI+2*Math.PI*t/N;return [W/2+R*Math.cos(a),H/2+R*Math.sin(a)]};
+  ctx.lineWidth=.8;
+  for(let n=1;n<N;n++){
+    ctx.strokeStyle=`hsla(${(n/N*360+k*14)%360},80%,${light?42:68}%,.55)`;
+    ctx.beginPath();ctx.moveTo(...pt(n));ctx.lineTo(...pt(n*k%N));ctx.stroke();
+  }
+  slider.value=k;$('kv').textContent=k.toFixed(2);
 }
-eps.addEventListener('input',draw);window.addEventListener('resize',draw);
-
-window.addEventListener("themechange",draw);
-draw();
+function frame(t){
+  if(last!==null&&playing){
+    k+=Math.min(t-last,50)*.00025; // speed: raise for faster
+    if(k>51)k=2;
+    draw();
+  }
+  last=t;requestAnimationFrame(frame);
+}
+function setPlaying(p){playing=p;btn.textContent=p?'Pause':'Play'}
+btn.onclick=()=>setPlaying(!playing);
+slider.addEventListener('input',()=>{k=+slider.value;setPlaying(false);draw()});
+window.addEventListener('resize',draw);
+window.addEventListener('themechange',draw);
+setPlaying(playing);draw();requestAnimationFrame(frame);
