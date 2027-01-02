@@ -50,3 +50,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 56px;color:var(--muted);f
 .hint{grid-column:2;margin-top:8px;padding:14px 18px;background:var(--panel);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;font-size:17px;color:var(--muted)}
 .hint strong{color:var(--ink);font-family:var(--head)}
 @media (max-width:760px){.hero{grid-template-columns:1fr}.p{grid-template-columns:40px 1fr}.n{font-size:24px}}
+section.txt{padding-top:24px}
+section.txt li{margin:0 0 16px}
+.tick{display:flex;gap:8px;align-items:center;font:500 14px var(--head);color:var(--muted);cursor:pointer}
+.tick input{accent-color:var(--ok);width:18px;height:18px}
+section.txt li.done::marker{color:var(--ok)}
